@@ -1,0 +1,753 @@
+{% extends "base.html" %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d);">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+            <img src="/static/images/image.jpeg" alt="Logo" width="50" height="50" class="me-3 rounded-2" style="object-fit: contain;">
+            <span style="font-size: 1.5rem; letter-spacing: 1px;">NIGER CONNECT</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="nav-link text-light">
+                        <i class="fas fa-user-circle"></i> {{ user.prenom }} {{ user.nom }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link text-light">
+                        <i class="fas fa-phone"></i> {{ user.phone_number or 'N/A' }}
+                    </span>
+                </li>
+                <li class="nav-item">
+                    <a href="/auth/logout" class="btn btn-outline-light btn-sm ms-2">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Section Banner avec Logo Géant -->
+<div class="container-fluid" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); padding: 40px 20px; margin-bottom: 30px;">
+    <div class="row align-items-center justify-content-center">
+        <div class="col-12 col-md-3 text-center mb-4 mb-md-0">
+            <img src="/static/images/image.jpeg" alt="Niger Connect Logo" 
+                 style="width: 200px; height: 200px; object-fit: contain; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));">
+        </div>
+        <div class="col-12 col-md-7 text-white">
+            <h1 class="display-4 fw-bold mb-3" style="letter-spacing: 2px;">NIGER CONNECT</h1>
+            <p class="lead" style="font-size: 1.3rem;">Votre partenaire de confiance pour une connexion sans limite</p>
+            <p class="mb-0 opacity-90">Services d'opérateur réseau professionnel - Qualité premium, tarifs compétitifs</p>
+        </div>
+    </div>
+</div>
+
+<!-- Section Solde et Actions Rapides -->
+<div class="container">
+    <div class="row g-4 mt-2">
+        <!-- Solde Principal -->
+        <div class="col-12 col-md-4">
+            <div class="card p-4 text-center text-white h-100" style="background: linear-gradient(135deg, #00a86b, #009655) !important; border: none; box-shadow: 0 8px 20px rgba(0,168,107,0.3);">
+                <h5 class="opacity-85"><i class="fas fa-wallet me-2"></i>Solde Principal</h5>
+                <h2 class="display-5 fw-bold mb-0 mt-3" id="user-balance">{{ "{:.0f}".format(user.solde) }} F CFA</h2>
+                <p class="mt-3 mb-0"><small><i class="fas fa-sync-alt"></i> Mise à jour à l'instant</small></p>
+                <button class="btn btn-light btn-sm mt-3 w-100" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+                    <i class="fas fa-plus"></i> Recharger
+                </button>
+            </div>
+        </div>
+
+        <!-- Actions Rapides -->
+        <div class="col-12 col-md-8">
+            <div class="card p-4 h-100" style="box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h4 class="text-primary mb-4 fw-bold"><i class="fas fa-bolt me-2"></i>Actions Rapides</h4>
+                <div class="row g-3">
+                    <div class="col-6 col-lg-3 text-center">
+                        <button class="btn btn-light w-100 py-3 action-btn" data-bs-toggle="modal" data-bs-target="#creditModal">
+                            <i class="fas fa-wifi fa-2x text-primary mb-2"></i><br>
+                            <span class="fw-bold small">Crédit/Data</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3 text-center">
+                        <button class="btn btn-light w-100 py-3 action-btn" data-bs-toggle="modal" data-bs-target="#transfertModal">
+                            <i class="fas fa-exchange-alt fa-2x text-primary mb-2"></i><br>
+                            <span class="fw-bold small">Transférer</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3 text-center">
+                        <button class="btn btn-light w-100 py-3 action-btn" data-bs-toggle="modal" data-bs-target="#invoiceModal">
+                            <i class="fas fa-receipt fa-2x text-primary mb-2"></i><br>
+                            <span class="fw-bold small">Factures</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3 text-center">
+                        <button class="btn btn-light w-100 py-3 action-btn" data-bs-toggle="modal" data-bs-target="#supportModal">
+                            <i class="fas fa-headset fa-2x text-primary mb-2"></i><br>
+                            <span class="fw-bold small">Support 24/7</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Professionnels -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4 fw-bold text-primary"><i class="fas fa-cube me-2"></i>Services Professionnels</h3>
+        </div>
+        
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #0052cc;">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold"><i class="fas fa-phone-alt me-2"></i>Forfaits Appels</h5>
+                    <p class="card-text text-muted">Appels illimités nationaux et internationaux avec les meilleurs tarifs du marché.</p>
+                    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#forfeitsModal">Voir les offres</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #00a86b;">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold"><i class="fas fa-cloud me-2"></i>Internet Haut Débit</h5>
+                    <p class="card-text text-muted">Connexion 4G/5G ultra-rapide avec couverture nationale complète et stable.</p>
+                    <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#internetModal">En savoir plus</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #ff6b35;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: #ff6b35;"><i class="fas fa-money-bill me-2"></i>Services Financiers</h5>
+                    <p class="card-text text-muted">Transferts d'argent, paiements mobiles, et portefeuille numérique sécurisé.</p>
+                    <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#financialModal">Accéder</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #9c27b0;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: #9c27b0;"><i class="fas fa-tv me-2"></i>Divertissement</h5>
+                    <p class="card-text text-muted">Accès à Netflix, Spotify, jeux en ligne et contenu premium sans limite.</p>
+                    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#entertainmentModal">Découvrir</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #e91e63;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: #e91e63;"><i class="fas fa-shield-alt me-2"></i>Cybersécurité</h5>
+                    <p class="card-text text-muted">Protection complète contre les menaces, antivirus premium inclus gratuitement.</p>
+                    <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#securityModal">Activer</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 professional-service" style="border-left: 5px solid #00bcd4;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: #00bcd4;"><i class="fas fa-building me-2"></i>Solutions B2B</h5>
+                    <p class="card-text text-muted">Offres sur mesure pour entreprises, centres d'appels et revendeurs avec support dédié.</p>
+                    <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#b2bModal">Contacter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historique des Transactions -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card p-4">
+                <h4 class="text-primary fw-bold mb-4"><i class="fas fa-history me-2"></i>Historique des Transactions</h4>
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Détails</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tx in transactions %}
+                            <tr>
+                                <td>{{ tx.created_at[:16] }}</td>
+                                <td>
+                                    {% if tx.type == 'recharge' %}
+                                        <span class="badge bg-success"><i class="fas fa-arrow-down"></i> Recharge</span>
+                                    {% elif tx.type == 'credit' %}
+                                        <span class="badge bg-primary"><i class="fas fa-wifi"></i> Crédit/Data</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark"><i class="fas fa-arrow-up"></i> Transfert</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-bold">{{ "{:.0f}".format(tx.amount) }} F CFA</td>
+                                <td>
+                                    {% if tx.recipient %}Vers: {{ tx.recipient }} ({{ tx.region }}){% else %}-{% endif %}
+                                </td>
+                                <td><span class="text-success"><i class="fas fa-check-circle"></i> Réussi</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-history fa-3x mb-3 opacity-50"></i>
+                    <p>Aucune transaction pour le moment.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+<!-- Modal Recharge -->
+<div class="modal fade" id="rechargeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-wallet me-2"></i>Recharger votre compte</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formRecharge">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Montant à recharger (F CFA)</label>
+                        <input type="number" class="form-control" id="rechargeAmount" required min="100" placeholder="1000">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Minimum: 100 F CFA - Maximum: 1 000 000 F CFA
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" onclick="submitTransaction('recharge')">Valider la recharge</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Credit/Data -->
+<div class="modal fade" id="creditModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-wifi me-2"></i>Achat de crédit / Data</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-12 col-md-6">
+                        <h6 class="fw-bold text-primary mb-3">Forfaits Appels</h6>
+                        <div class="list-group">
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(500)">
+                                <strong>Forfait Simple</strong> - 500 F CFA<br><small class="text-muted">50 min + 50 SMS</small>
+                            </button>
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(1000)">
+                                <strong>Forfait Standard</strong> - 1 000 F CFA<br><small class="text-muted">200 min + 200 SMS</small>
+                            </button>
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(5000)">
+                                <strong>Forfait Premium</strong> - 5 000 F CFA<br><small class="text-muted">1000 min + Appels illimités</small>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <h6 class="fw-bold text-success mb-3">Forfaits Internet</h6>
+                        <div class="list-group">
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(1500)">
+                                <strong>1 Go</strong> - 1 500 F CFA<br><small class="text-muted">Valide 7 jours</small>
+                            </button>
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(3000)">
+                                <strong>5 Go</strong> - 3 000 F CFA<br><small class="text-muted">Valide 30 jours</small>
+                            </button>
+                            <button type="button" class="list-group-item list-group-item-action text-start" onclick="setCredit(8000)">
+                                <strong>Illimité</strong> - 8 000 F CFA<br><small class="text-muted">Valide 30 jours</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <form id="formCredit">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Montant du forfait (F CFA)</label>
+                        <input type="number" class="form-control" id="creditAmount" required min="100" placeholder="Sélectionnez un forfait ci-dessus">
+                        <small class="text-muted">Déduit de votre solde principal</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" onclick="submitTransaction('credit')">Acheter le crédit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Transfert -->
+<div class="modal fade" id="transfertModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-exchange-alt me-2"></i>Transfert d'argent</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formTransfert">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Numéro du bénéficiaire</label>
+                        <input type="text" class="form-control" id="transfertRecipient" required placeholder="226XXXXXXXX">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Région</label>
+                        <select class="form-select" id="transfertRegion" required>
+                            <option value="">Sélectionnez une région...</option>
+                            <option value="Agadez">Agadez</option>
+                            <option value="Diffa">Diffa</option>
+                            <option value="Dosso">Dosso</option>
+                            <option value="Maradi">Maradi</option>
+                            <option value="Niamey">Niamey</option>
+                            <option value="Tahoua">Tahoua</option>
+                            <option value="Tillabéri">Tillabéri</option>
+                            <option value="Zinder">Zinder</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Montant à transférer (F CFA)</label>
+                        <input type="number" class="form-control" id="transfertAmount" required min="100" placeholder="1000">
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Frais de transfert: 1% du montant
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" onclick="submitTransaction('transfert')">Transférer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Factures -->
+<div class="modal fade" id="invoiceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-receipt me-2"></i>Mes Factures</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>01/12/2024</td>
+                                <td><span class="badge bg-primary">Forfait Internet</span></td>
+                                <td>8 000 F CFA</td>
+                                <td><span class="badge bg-success">Payée</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Télécharger</button></td>
+                            </tr>
+                            <tr>
+                                <td>25/11/2024</td>
+                                <td><span class="badge bg-success">Recharge</span></td>
+                                <td>5 000 F CFA</td>
+                                <td><span class="badge bg-success">Payée</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary">Télécharger</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Support 24/7 -->
+<div class="modal fade" id="supportModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-headset me-2"></i>Support 24/7</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row text-center">
+                    <div class="col-12 mb-3">
+                        <h6 class="fw-bold">Contactez-nous</h6>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <p><strong><i class="fas fa-phone text-primary"></i> Téléphone</strong></p>
+                        <p class="text-muted">+227 XXXX XXXX (Gratuit depuis Niger Connect)</p>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <p><strong><i class="fas fa-envelope text-success"></i> Email</strong></p>
+                        <p class="text-muted">support@nigerconnect.ne</p>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <p><strong><i class="fas fa-comments text-info"></i> Chat en Direct</strong></p>
+                        <button class="btn btn-outline-primary btn-sm">Démarrer une conversation</button>
+                    </div>
+                </div>
+                <hr>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Votre message</label>
+                        <textarea class="form-control" rows="4" placeholder="Décrivez votre problème..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                <button type="button" class="btn btn-primary">Envoyer le message</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Forfaits Appels -->
+<div class="modal fade" id="forfeitsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-phone-alt me-2"></i>Nos Forfaits Appels</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-3">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Forfait Travail</h5>
+                                <p class="display-6 fw-bold">1 500 F<span class="small">/mois</span></p>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success"></i> 500 min nationaux</li>
+                                    <li><i class="fas fa-check text-success"></i> 200 SMS gratuits</li>
+                                    <li><i class="fas fa-check text-success"></i> 500 Mo internet</li>
+                                </ul>
+                                <button class="btn btn-primary btn-sm w-100 mt-3">Souscrire</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 mb-3">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Forfait Business</h5>
+                                <p class="display-6 fw-bold">5 000 F<span class="small">/mois</span></p>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success"></i> Appels illimités</li>
+                                    <li><i class="fas fa-check text-success"></i> SMS illimités</li>
+                                    <li><i class="fas fa-check text-success"></i> 5 Go internet</li>
+                                </ul>
+                                <button class="btn btn-success btn-sm w-100 mt-3">Souscrire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Internet -->
+<div class="modal fade" id="internetModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-cloud me-2"></i>Internet 4G/5G Premium</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-center text-muted">Vitesse maximale, couverture garantie, service client réactif</p>
+                <div class="row">
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h6>1 Go/jour</h6>
+                                <p class="display-6 fw-bold text-primary">500 F</p>
+                                <button class="btn btn-outline-primary btn-sm">Acheter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="card border-primary">
+                            <div class="card-body text-center">
+                                <h6>Illimité/jour <span class="badge bg-primary">TOP</span></h6>
+                                <p class="display-6 fw-bold text-primary">2 000 F</p>
+                                <button class="btn btn-primary btn-sm">Acheter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h6>Abonnement Annuel</h6>
+                                <p class="display-6 fw-bold text-primary">180 000 F</p>
+                                <button class="btn btn-outline-primary btn-sm">Souscrire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Services Financiers -->
+<div class="modal fade" id="financialModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-money-bill me-2"></i>Services Financiers</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-wallet me-2 text-warning"></i>Portefeuille Numérique</h6>
+                        <p class="mb-0 text-muted small">Stockez votre argent de manière sécurisée</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-bank me-2 text-primary"></i>Paiements Mobiles</h6>
+                        <p class="mb-0 text-muted small">Payez vos factures directement depuis votre téléphone</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-chart-line me-2 text-success"></i>Microcrédits</h6>
+                        <p class="mb-0 text-muted small">Emprunts rapides sans garantie jusqu'à 500 000 F</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-piggy-bank me-2 text-danger"></i>Épargne Intelligente</h6>
+                        <p class="mb-0 text-muted small">Générez des intérêts sur vos économies</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Divertissement -->
+<div class="modal fade" id="entertainmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-tv me-2"></i>Divertissement Premium</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-3">Accédez à tous les services de streaming en un seul compte</p>
+                <div class="row">
+                    <div class="col-12 col-sm-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6>Netflix</h6>
+                                <p class="text-muted small">Films & Séries</p>
+                                <button class="btn btn-sm btn-outline-danger">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6>Spotify</h6>
+                                <p class="text-muted small">Musique Illimitée</p>
+                                <button class="btn btn-sm btn-outline-success">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6>Jeux en Ligne</h6>
+                                <p class="text-muted small">Gaming Premium</p>
+                                <button class="btn btn-sm btn-outline-primary">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6>Disney+</h6>
+                                <p class="text-muted small">Films & Documentaires</p>
+                                <button class="btn btn-sm btn-outline-info">Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Cybersécurité -->
+<div class="modal fade" id="securityModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-shield-alt me-2"></i>Protection Cybersécurité</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Antivirus Premium</strong> - Détection en temps réel
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>VPN Inclus</strong> - Chiffrement complet de vos données
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Protection Anti-Fraude</strong> - Sécurisation des transactions
+                    </li>
+                    <li class="mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Contrôle Parental</strong> - Surveillance du contenu
+                    </li>
+                </ul>
+                <button class="btn btn-primary w-100 mt-3">Activer la protection</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Solutions B2B -->
+<div class="modal fade" id="b2bModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-blue), #001f4d); color: white;">
+                <h5 class="modal-title"><i class="fas fa-building me-2"></i>Solutions Professionnelles B2B</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted mb-4">Solutions sur mesure pour les entreprises, centres d'appels et revendeurs</p>
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-users me-2 text-primary"></i>Forfaits Entreprise</h6>
+                        <p class="mb-0 text-muted small">Tarifs préférentiels pour 10+ utilisateurs</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-phone me-2 text-success"></i>Centre d'Appels</h6>
+                        <p class="mb-0 text-muted small">Infrastructure dédiée et support prioritaire 24/7</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-chart-pie me-2 text-warning"></i>Programme Revendeur</h6>
+                        <p class="mb-0 text-muted small">Commissions attractives et formation complète</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <h6 class="mb-1"><i class="fas fa-cog me-2 text-danger"></i>Solutions API</h6>
+                        <p class="mb-0 text-muted small">Intégration personnalisée à votre système</p>
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <h6 class="fw-bold mb-3">Contactez notre équipe commerciale</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Votre email professionnel">
+                        <input type="text" class="form-control mb-2" placeholder="Votre entreprise">
+                        <textarea class="form-control mb-3" placeholder="Vos besoins..." rows="3"></textarea>
+                        <button type="button" class="btn btn-primary w-100">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function setCredit(amount) {
+        document.getElementById('creditAmount').value = amount;
+    }
+
+    async function submitTransaction(action) {
+        let payload = { action: action, amount: 0 };
+        
+        if (action === 'recharge') {
+            payload.amount = parseFloat(document.getElementById('rechargeAmount').value);
+        } else if (action === 'credit') {
+            payload.amount = parseFloat(document.getElementById('creditAmount').value);
+        } else if (action === 'transfert') {
+            payload.amount = parseFloat(document.getElementById('transfertAmount').value);
+            payload.recipient = document.getElementById('transfertRecipient').value;
+            payload.region = document.getElementById('transfertRegion').value;
+            
+            if (!payload.recipient || !payload.region) {
+                Swal.fire("Erreur", "Veuillez remplir tous les champs du bénéficiaire et la région", "error");
+                return;
+            }
+        }
+        
+        if (!payload.amount || payload.amount < 100) {
+            Swal.fire("Erreur", "Le montant minimum est de 100 F CFA", "error");
+            return;
+        }
+        
+        try {
+            const res = await fetch('/api/transaction', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                Swal.fire("Succès", data.message, "success").then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire("Erreur", data.detail || "Une erreur est survenue", "error");
+            }
+        } catch (error) {
+            Swal.fire("Erreur serveur", error.toString(), "error");
+        }
+    }
+</script>
+<style>
+    .professional-service {
+        transition: all 0.3s ease;
+    }
+    .professional-service:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .action-btn {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+    .action-btn:hover {
+        background-color: #f0f5ff;
+        border-color: var(--primary-blue);
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

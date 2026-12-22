@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h2>Médecins disponibles</h2>
+  <p>Consultez nos spécialistes médicaux qualifiés</p>
+</div>
+
+<div class="row g-4">
+  {% for m in medecins %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-4">
+        <div class="text-center mb-3">
+          {% if m.photo %}
+          <img src="/static/images/{{ m.photo }}" alt="{{ m.name }}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 3px solid #198754;">
+          {% else %}
+          <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <i class="bi bi-person-badge-fill text-primary" style="font-size: 2.5rem;"></i>
+          </div>
+          {% endif %}
+        </div>
+        <h5 class="card-title text-center mb-2">{{ m.name }}</h5>
+        <p class="text-center text-muted mb-3">
+          <i class="bi bi-briefcase-fill me-2"></i>{{ m.specialite }}
+        </p>
+        <p class="text-center small text-muted mb-3">
+          <i class="bi bi-hospital me-2"></i>{{ m.hospital }}
+        </p>
+        {% if m.horaires %}
+        <p class="text-center small text-muted mb-2">
+          <i class="bi bi-clock me-2"></i>
+          {% for jour in m.horaires %}{{ jour }}{% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+        <div class="d-grid gap-2">
+          <a href="/medecins/chat?doctor_id={{ m.id }}" class="btn btn-success">
+            <i class="bi bi-chat-dots me-2"></i>Consulter
+          </a>
+          <button class="btn btn-outline-success">
+            <i class="bi bi-calendar-check me-2"></i>Prendre rendez-vous
+          </button>
+        </div>
+      </div>
+      <div class="card-footer bg-white border-0 pt-0">
+        <div class="d-flex justify-content-center gap-3">
+          <small class="text-muted">
+            <i class="bi bi-star-fill text-warning"></i> 4.8
+          </small>
+          <small class="text-muted">
+            <i class="bi bi-clock me-1"></i> 
+            {% if m.etat == 'disponible' %}
+              <span class="text-success">Disponible</span>
+            {% else %}
+              <span class="text-danger">Indisponible</span>
+            {% endif %}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if not medecins %}
+<div class="text-center py-5">
+  <i class="bi bi-inbox" style="font-size: 4rem; color: #dee2e6;"></i>
+  <p class="text-muted mt-3">Aucun médecin disponible pour le moment</p>
+</div>
+{% endif %}
+
+{% endblock %}

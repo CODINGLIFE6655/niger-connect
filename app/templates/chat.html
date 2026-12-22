@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h2>Assistant Médical - Chat</h2>
+  <p>Discutez avec notre assistant médical intelligent</p>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white border-0 py-3">
+    <div class="d-flex align-items-center">
+      <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
+        <i class="bi bi-chat-dots-fill text-success"></i>
+      </div>
+      <div>
+        <h5 class="mb-0">Conversation médicale</h5>
+        <small class="text-muted">Assistant IA disponible 24/7</small>
+      </div>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <div id="chat-container" style="height: 450px; overflow-y: auto; background: #f8f9fa; padding: 1.5rem;">
+      <div id="chat" class="d-flex flex-column gap-3">
+        <div class="text-center text-muted py-5">
+          <i class="bi bi-chat-left-text" style="font-size: 3rem; opacity: 0.3;"></i>
+          <p class="mt-3">Commencez une conversation en décrivant vos symptômes</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-top p-3 bg-white">
+      <form id="form">
+        <div class="input-group input-group-lg">
+          <input id="msg" type="text" class="form-control" placeholder="Décrivez vos symptômes ici..." autocomplete="off">
+          <button class="btn btn-success" type="submit">
+            <i class="bi bi-send-fill me-2"></i>Envoyer
+          </button>
+        </div>
+        <small class="text-muted d-block mt-2">
+          <i class="bi bi-shield-check me-1"></i>Vos données sont confidentielles et sécurisées
+        </small>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .message {
+    max-width: 75%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    word-wrap: break-word;
+  }
+  .message-patient {
+    background: linear-gradient(135deg, #198754 0%, #157347 100%);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .message-ai {
+    background: white;
+    color: #2c3e50;
+    align-self: flex-start;
+    border: 1px solid #e9ecef;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .message-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    opacity: 0.9;
+  }
+  #chat-container::-webkit-scrollbar {
+    width: 8px;
+  }
+  #chat-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  #chat-container::-webkit-scrollbar-thumb {
+    background: #198754;
+    border-radius: 4px;
+  }
+</style>
+
+<script>
+const form = document.getElementById("form");
+const chat = document.getElementById("chat");
+const chatContainer = document.getElementById("chat-container");
+const msg = document.getElementById("msg");
+
+// Supprimer le message de bienvenue après le premier message
+let firstMessage = true;
+
+form.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = msg.value.trim();
+    
+    if (!text) return;
+
+    // Supprimer le message de bienvenue
+    if (firstMessage) {
+        chat.innerHTML = "";
+        firstMessage = false;
+    }
+
+    // Afficher le message du patient immédiatement
+    const patientMsg = document.createElement("div");
+    patientMsg.className = "message message-patient";
+    patientMsg.innerHTML = `
+      <div class="message-header">Vous</div>
+      <div>${text}</div>
+    `;
+    chat.appendChild(patientMsg);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    msg.value = "";
+    msg.disabled = true;
+    form.querySelector('button').innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Envoi...';
+
+    try {
+        const res = await fetch("/chat/", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({sender: "patient", content: text})
+        });
+
+        const data = await res.json();
+        
+        // Afficher la réponse de l'IA
+        const lastMessage = data.messages[data.messages.length - 1];
+        if (lastMessage && lastMessage.sender !== "patient") {
+            const aiMsg = document.createElement("div");
+            aiMsg.className = "message message-ai";
+            aiMsg.innerHTML = `
+              <div class="message-header">
+                <i class="bi bi-robot me-1"></i>${lastMessage.sender}
+              </div>
+              <div>${lastMessage.content}</div>
+            `;
+            chat.appendChild(aiMsg);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    } catch (error) {
+        const errorMsg = document.createElement("div");
+        errorMsg.className = "message message-ai";
+        errorMsg.innerHTML = `
+          <div class="message-header">Erreur</div>
+          <div>Une erreur s'est produite. Veuillez réessayer.</div>
+        `;
+        chat.appendChild(errorMsg);
+    } finally {
+        msg.disabled = false;
+        form.querySelector('button').innerHTML = '<i class="bi bi-send-fill me-2"></i>Envoyer';
+        msg.focus();
+    }
+};
+</script>
+
+{% endblock %}

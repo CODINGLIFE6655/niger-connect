@@ -1,0 +1,295 @@
+<!-- Modal Ajouter Médecin -->
+<div class="modal fade" id="addDoctorModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-person-plus-fill me-2"></i>Ajouter un médecin
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="addDoctorForm">
+        <div class="modal-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="addNom" class="form-label fw-semibold">
+                <i class="bi bi-person me-2"></i>Nom <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="addNom" required>
+            </div>
+            <div class="col-md-6">
+              <label for="addPrenom" class="form-label fw-semibold">
+                <i class="bi bi-person me-2"></i>Prénom <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="addPrenom" required>
+            </div>
+            <div class="col-md-6">
+              <label for="addSpecialite" class="form-label fw-semibold">
+                <i class="bi bi-briefcase me-2"></i>Spécialité <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="addSpecialite" required>
+            </div>
+            <div class="col-md-6">
+              <label for="addHospital" class="form-label fw-semibold">
+                <i class="bi bi-hospital me-2"></i>Hôpital <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="addHospital" required>
+            </div>
+            <div class="col-12">
+              <label for="addPhoto" class="form-label fw-semibold">
+                <i class="bi bi-image me-2"></i>Photo de profil
+              </label>
+              <input type="file" class="form-control" id="addPhoto" accept="image/*">
+              <small class="text-muted">Formats acceptés: JPG, PNG, GIF (max 5MB)</small>
+              <div id="addPhotoPreview" class="mt-2" style="display: none;">
+                <img id="addPhotoPreviewImg" src="" alt="Aperçu" class="img-thumbnail" style="max-width: 200px; max-height: 200px; object-fit: cover;">
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-clock me-2"></i>Horaires <span class="text-danger">*</span>
+              </label>
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireLundi" value="Lundi">
+                    <label class="form-check-label" for="addHoraireLundi">Lundi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireMardi" value="Mardi">
+                    <label class="form-check-label" for="addHoraireMardi">Mardi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireMercredi" value="Mercredi">
+                    <label class="form-check-label" for="addHoraireMercredi">Mercredi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireJeudi" value="Jeudi">
+                    <label class="form-check-label" for="addHoraireJeudi">Jeudi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireVendredi" value="Vendredi">
+                    <label class="form-check-label" for="addHoraireVendredi">Vendredi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireSamedi" value="Samedi">
+                    <label class="form-check-label" for="addHoraireSamedi">Samedi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="addHoraireDimanche" value="Dimanche">
+                    <label class="form-check-label" for="addHoraireDimanche">Dimanche</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label for="addEtat" class="form-label fw-semibold">
+                <i class="bi bi-toggle-on me-2"></i>État <span class="text-danger">*</span>
+              </label>
+              <select class="form-select" id="addEtat" required>
+                <option value="disponible">Disponible</option>
+                <option value="indisponible">Indisponible</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-lg me-2"></i>Annuler
+          </button>
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-lg me-2"></i>Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Modifier Médecin -->
+<div class="modal fade" id="editDoctorModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title">
+          <i class="bi bi-pencil-fill me-2"></i>Modifier un médecin
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-4">
+          <label for="selectDoctorToEdit" class="form-label fw-semibold">
+            <i class="bi bi-person-badge me-2"></i>Sélectionner le médecin à modifier
+          </label>
+          <select class="form-select" id="selectDoctorToEdit">
+            <option value="">-- Choisir un médecin --</option>
+          </select>
+        </div>
+        <form id="editDoctorForm" style="display: none;">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="editNom" class="form-label fw-semibold">
+                <i class="bi bi-person me-2"></i>Nom <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="editNom" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editPrenom" class="form-label fw-semibold">
+                <i class="bi bi-person me-2"></i>Prénom <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="editPrenom" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editSpecialite" class="form-label fw-semibold">
+                <i class="bi bi-briefcase me-2"></i>Spécialité <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="editSpecialite" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editHospital" class="form-label fw-semibold">
+                <i class="bi bi-hospital me-2"></i>Hôpital <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="editHospital" required>
+            </div>
+            <div class="col-12">
+              <label for="editPhoto" class="form-label fw-semibold">
+                <i class="bi bi-image me-2"></i>Photo de profil
+              </label>
+              <input type="file" class="form-control" id="editPhoto" accept="image/*">
+              <small class="text-muted">Formats acceptés: JPG, PNG, GIF (max 5MB). Laissez vide pour garder la photo actuelle.</small>
+              <div id="editPhotoPreview" class="mt-2">
+                <div id="editCurrentPhoto" style="display: none;">
+                  <p class="small text-muted mb-1">Photo actuelle:</p>
+                  <img id="editCurrentPhotoImg" src="" alt="Photo actuelle" class="img-thumbnail" style="max-width: 200px; max-height: 200px; object-fit: cover;">
+                </div>
+                <div id="editNewPhotoPreview" style="display: none;">
+                  <p class="small text-muted mb-1">Nouvelle photo:</p>
+                  <img id="editNewPhotoPreviewImg" src="" alt="Aperçu" class="img-thumbnail" style="max-width: 200px; max-height: 200px; object-fit: cover;">
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-clock me-2"></i>Horaires <span class="text-danger">*</span>
+              </label>
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireLundi" value="Lundi">
+                    <label class="form-check-label" for="editHoraireLundi">Lundi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireMardi" value="Mardi">
+                    <label class="form-check-label" for="editHoraireMardi">Mardi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireMercredi" value="Mercredi">
+                    <label class="form-check-label" for="editHoraireMercredi">Mercredi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireJeudi" value="Jeudi">
+                    <label class="form-check-label" for="editHoraireJeudi">Jeudi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireVendredi" value="Vendredi">
+                    <label class="form-check-label" for="editHoraireVendredi">Vendredi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireSamedi" value="Samedi">
+                    <label class="form-check-label" for="editHoraireSamedi">Samedi</label>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="editHoraireDimanche" value="Dimanche">
+                    <label class="form-check-label" for="editHoraireDimanche">Dimanche</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label for="editEtat" class="form-label fw-semibold">
+                <i class="bi bi-toggle-on me-2"></i>État <span class="text-danger">*</span>
+              </label>
+              <select class="form-select" id="editEtat" required>
+                <option value="disponible">Disponible</option>
+                <option value="indisponible">Indisponible</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x-lg me-2"></i>Annuler
+        </button>
+        <button type="button" class="btn btn-warning" id="saveEditBtn" style="display: none;">
+          <i class="bi bi-check-lg me-2"></i>Modifier
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Supprimer Médecin -->
+<div class="modal fade" id="deleteDoctorModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Supprimer des médecins
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-person-x me-2"></i>Sélectionner les médecins à supprimer
+          </label>
+          <div id="deleteDoctorsList" class="border rounded p-3" style="max-height: 300px; overflow-y: auto;">
+            <!-- Les checkboxes seront ajoutées dynamiquement -->
+          </div>
+        </div>
+        <div id="deleteConfirmation" style="display: none;">
+          <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <span id="deleteConfirmationText"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x-lg me-2"></i>Annuler
+        </button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn" style="display: none;">
+          <i class="bi bi-check-lg me-2"></i>Oui, supprimer
+        </button>
+        <button type="button" class="btn btn-success" id="cancelDeleteBtn" style="display: none;">
+          <i class="bi bi-x-lg me-2"></i>Non
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
